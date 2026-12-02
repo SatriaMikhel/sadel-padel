@@ -283,9 +283,10 @@
           </div>
 
           <form class="booking-form reveal from-right" id="bookingForm" novalidate>
+            <p class="prototype-note">Demo portofolio — formulir ini menyiapkan permintaan, bukan reservasi atau konfirmasi lapangan.</p>
             <div class="form-top"><div><strong>Reserve a court</strong><small>Isi detail untuk dikirim</small></div><span>BOOKING</span></div>
 
-            <label>Nama<input name="name" type="text" autocomplete="name" placeholder="Nama lengkap" required></label>
+            <label>Nama<input name="name" type="text" autocomplete="name" maxlength="100" placeholder="Nama lengkap" required></label>
 
             <div class="form-grid">
               <label>Tanggal<input name="date" type="date" required></label>
@@ -299,16 +300,17 @@
 
             <div class="form-grid">
               <label>Pemain<select name="players" required><option value="">Pilih</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></label>
-              <label>Kontak<input name="contact" type="text" inputmode="tel" autocomplete="tel" placeholder="WhatsApp / telepon" required></label>
+              <label>Kontak<input name="contact" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="WhatsApp / telepon" required></label>
             </div>
 
-            <label>Catatan<textarea name="notes" rows="3" placeholder="Rental raket, coaching, atau kebutuhan lain"></textarea></label>
+            <label>Catatan<textarea name="notes" rows="3" maxlength="500" placeholder="Rental raket, coaching, atau kebutuhan lain"></textarea></label>
 
             <div class="form-actions">
-              <button class="btn btn-lime" type="submit">Kirim booking <span>→</span></button>
+              <button class="btn btn-lime" type="submit">Siapkan permintaan <span>→</span></button>
               <button class="btn btn-outline" type="button" id="copyBooking">Salin detail</button>
             </div>
             <p class="form-status" id="formFeedback" role="status" aria-live="polite"></p>
+            <div id="bookingPreview" hidden><label>Detail permintaan<textarea id="bookingMessage" rows="8" readonly></textarea></label></div>
           </form>
         </div>
       </section>
@@ -339,7 +341,7 @@
           </div>
           <div class="contact-actions">
             <a class="btn btn-light" href="#booking">Book a court <span>→</span></a>
-            <a class="btn btn-outline-light" href="https://wa.me/?text=Halo%20SADEL%2C%20saya%20ingin%20menanyakan%20sesi%20padel." target="_blank" rel="noopener noreferrer">WhatsApp <span>↗</span></a>
+            <a class="btn btn-outline-light" href="#booking" id="businessContact">Kontak booking <span>↗</span></a>
           </div>
         </div>
       </section>
@@ -360,6 +362,7 @@
     </main>
   </div>
 
+  <script src="booking-rules.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

@@ -70,6 +70,20 @@
   });
 
   allNavLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+      closeMobileMenu();
+      menuToggle.focus();
+    }
+  });
+  const businessContact = document.querySelector('#businessContact');
+  const businessNumber = SADEL_CONFIG.whatsappNumber.replace(/\D/g, '');
+  if (businessContact && /^\d{8,15}$/.test(businessNumber)) {
+    businessContact.href = 'https://wa.me/' + businessNumber;
+    businessContact.target = '_blank';
+    businessContact.rel = 'noopener noreferrer';
+    businessContact.textContent = 'WhatsApp ↗';
+  }
 
   if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(entries => {
@@ -170,14 +184,12 @@
       return 'Lengkapi semua field yang wajib diisi terlebih dahulu.';
     }
 
-    if (!payload.time || !payload.duration) return 'Pilih waktu dan durasi sesi.';
-    const [hours, minutes] = payload.time.split(':').map(Number);
-    const start = hours * 60 + minutes;
-    const close = 23 * 60;
-    if (start + payload.duration > close) {
-      return 'Durasi melewati jam tutup 23.00. Pilih waktu mulai yang lebih awal.';
-    }
-    return '';
+    return window.SadelBookingRules.validate(payload);
+  }
+
+  function showPreview(message) {
+    document.querySelector('#bookingPreview').hidden = false;
+    document.querySelector('#bookingMessage').value = message;
   }
 
   function openWhatsApp(message) {
@@ -197,10 +209,13 @@
       return;
     }
 
-    openWhatsApp(payload.message);
-    feedback.textContent = SADEL_CONFIG.whatsappNumber
-      ? 'WhatsApp SADEL dibuka dengan detail booking Anda.'
-      : 'WhatsApp dibuka dengan detail booking Anda. Masukkan nomor SADEL di konfigurasi untuk membuat link langsung ke bisnis.';
+    showPreview(payload.message);
+    if (/^\d{8,15}$/.test(businessNumber)) {
+      openWhatsApp(payload.message);
+      feedback.textContent = 'Permintaan disiapkan di WhatsApp. Reservasi belum dikonfirmasi.';
+    } else {
+      feedback.textContent = 'Demo: permintaan siap disalin. Nomor bisnis belum dikonfigurasi; tidak ada pesan yang dikirim.';
+    }
   });
 
   copyBooking?.addEventListener('click', async () => {
@@ -210,11 +225,14 @@
       feedback.textContent = error;
       return;
     }
+    showPreview(payload.message);
     try {
       await navigator.clipboard.writeText(payload.message);
       feedback.textContent = 'Detail booking sudah disalin.';
     } catch {
-      feedback.textContent = 'Detail siap dikirim. Clipboard browser tidak tersedia.';
+      const message = document.querySelector('#bookingMessage');
+      message.focus(); message.select();
+      feedback.textContent = 'Clipboard tidak tersedia. Salin teks yang dipilih secara manual.';
     }
   });
 
@@ -225,10 +243,9 @@
     });
   });
 
-  [dateInput, timeInput, durationInput, serviceInput].forEach(control => {
-    control?.addEventListener('change', () => {
-      if (feedback) feedback.textContent = '';
-    });
+  bookingForm?.addEventListener('input', () => {
+    if (feedback) feedback.textContent = '';
+    document.querySelector('#bookingPreview').hidden = true;
   });
 
   if (year) year.textContent = String(new Date().getFullYear());
