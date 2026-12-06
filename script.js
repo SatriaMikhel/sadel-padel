@@ -178,18 +178,35 @@
     ].join('\n');
   }
 
+  function clearFieldErrors() {
+    bookingForm.querySelectorAll('[aria-invalid="true"]').forEach(field => field.removeAttribute('aria-invalid'));
+    bookingForm.querySelectorAll('.field-error').forEach(error => { error.hidden = true; error.textContent = ''; });
+    feedback.removeAttribute('data-error');
+  }
+  function markError(field, message) {
+    const error = document.getElementById(`err-${field.name}`);
+    field.setAttribute('aria-invalid', 'true');
+    if (error) { error.textContent = message; error.hidden = false; }
+    field.focus();
+    feedback.setAttribute('data-error', '');
+    return message;
+  }
   function validateBooking(payload) {
-    if (!bookingForm || !bookingForm.checkValidity()) {
-      bookingForm?.reportValidity();
-      return 'Lengkapi semua kolom wajib terlebih dahulu.';
-    }
-
-    return window.SadelBookingRules.validate(payload);
+    clearFieldErrors();
+    const invalid = Array.from(bookingForm.elements).find(field => field.willValidate && !field.validity.valid);
+    if (invalid) return markError(invalid, invalid.validity.valueMissing ? 'Kolom ini wajib diisi.' : 'Periksa format atau rentang nilai pada kolom ini.');
+    const error = window.SadelBookingRules.validate(payload);
+    if (!error) return '';
+    const key = error.includes('nama') ? 'name' : error.includes('kontak') ? 'contact' : error.includes('durasi') || error.includes('Durasi') ? 'duration' : error.includes('tanggal') || error.includes('berlalu') ? 'date' : error.includes('waktu') || error.includes('jam') ? 'time' : !payload.service ? 'service' : 'players';
+    return markError(bookingForm.elements.namedItem(key), error);
   }
 
-  function showPreview(message) {
+  function showPreview(message, payload) {
     preview.hidden = false;
     document.querySelector('#bookingMessage').value = message;
+    const timing = window.SadelBookingRules.sessionTiming(payload.time, payload.duration);
+    const values = {service: serviceInput.selectedOptions[0].textContent, date: formatDate(payload.date), time: `${clock(timing.start)}–${clock(timing.end)} · ${payload.duration} menit`, players: payload.players, name: payload.name, contact: payload.contact, notes: payload.notes || '—'};
+    Object.entries(values).forEach(([key, value]) => { document.querySelector(`[data-summary="${key}"]`).textContent = value; });
     if (sendWhatsApp && /^\d{8,15}$/.test(businessNumber)) {
       sendWhatsApp.href = `https://wa.me/${businessNumber}?text=${encodeURIComponent(message)}`;
       sendWhatsApp.hidden = false;
@@ -207,7 +224,8 @@
     }
 
     const message = formatMessage(payload);
-    showPreview(message);
+    showPreview(message, payload);
+    document.querySelector('#previewTitle').focus();
     if (/^\d{8,15}$/.test(businessNumber)) {
       feedback.textContent = 'Periksa ringkasan sebelum membuka WhatsApp. Pemesanan belum dikonfirmasi.';
     } else {
@@ -224,7 +242,7 @@
       return;
     }
     const message = formatMessage(payload);
-    showPreview(message);
+    showPreview(message, payload);
     const copyRevision = revision;
     try {
       await navigator.clipboard.writeText(message);
@@ -233,6 +251,7 @@
     } catch {
       if (copyRevision !== revision) return;
       const message = document.querySelector('#bookingMessage');
+      message.closest('details').open = true;
       message.focus(); message.select();
       feedback.textContent = 'Papan klip tidak tersedia. Salin teks yang dipilih secara manual.';
     }
@@ -260,6 +279,7 @@
 
   bookingForm?.addEventListener('input', () => {
     revision += 1;
+    clearFieldErrors();
     if (feedback) feedback.textContent = '';
     preview.hidden = true;
     if (sendWhatsApp) { sendWhatsApp.hidden = true; sendWhatsApp.href = '#booking'; }

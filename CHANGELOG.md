@@ -58,3 +58,10 @@ Real address, pricing, and Instagram handle are intentionally not invented. Add 
 ## 2026-12-06 — Restore original brand identity
 
 - Restore the original logo, monogram and favicon at the owner's request; retain all new photography, social preview, interaction and release safeguards. Remove the unapproved replacement SVG from the active tree.
+
+## 2026-12-06 — Playful sport editorial refinement
+
+- Make Sad? Ayo Padel! the primary headline, social card and footer tagline; retire competing slogan, retain all protected brand assets and four concept photographs.
+- Strengthen display hierarchy, court-inspired accents, lime information strip, varied gallery rhythm and selected-service feedback.
+- Group booking into session and player details, show timing near duration, focus inline errors, structured summary and copy-after-review.
+- Extend existing browser regression checks for official tagline, inline error/focus, structured summary and copy state.

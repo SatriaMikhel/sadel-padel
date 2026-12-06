@@ -783,3 +783,48 @@ p {
 #sendWhatsApp {margin-top:12px;}
 @media(max-width:720px){.gallery{grid-template-columns:1fr 1fr;}.gallery-main{grid-column:1/-1;}.gallery img,.gallery-main img,.gallery #community img{aspect-ratio:3/2;}}
 @media(max-width:400px){.gallery{grid-template-columns:1fr;}.gallery-main{grid-column:auto;}}
+
+/* Playful sport editorial — original brand assets remain unchanged. */
+.hero h1 {font-family:Arial,Helvetica,sans-serif;font-size:clamp(3.3rem,7.4vw,7.2rem);line-height:.96;letter-spacing:-.07em;font-weight:900;}
+.hero h1 em {display:inline-block;position:relative;color:var(--forest);isolation:isolate;}
+.hero h1 em::after {content:"";position:absolute;z-index:-1;inset:70% -2% 0 -2%;background:var(--lime);transform:rotate(-2deg);}
+.hero-photo {border-radius:14px 14px 4px 4px;}
+.hero-photo .media-frame {position:relative;}
+.hero-photo .media-frame::after {content:"";position:absolute;inset:12px;border:1px solid #ffffff75;pointer-events:none;}
+.hero-photo figcaption {font-size:.85rem;}
+.quick {background:var(--lime);color:var(--ink);}
+.quick-grid>div,.quick-grid>a {border-color:#20372855;}
+.quick-grid span:not([aria-hidden]) {color:var(--forest);}
+.quick :focus-visible {outline-color:var(--forest);}
+.kicker {letter-spacing:.07em;}
+.intro {position:relative;}
+.intro h2 {max-width:14ch;}
+.service {position:relative;padding:28px 22px;min-height:260px;}
+.service:first-child {padding-left:22px;}
+.service .number {width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#e4ebdb;color:var(--forest);font-size:1.2rem;letter-spacing:0;margin-bottom:20px;}
+.service[data-selected] .number {background:var(--lime);}
+.service[data-selected]::after {content:"Dipilih";position:absolute;right:12px;top:16px;font-size:.75rem;font-weight:700;color:var(--forest);}
+.space .gallery {grid-template-columns:1.25fr .85fr 1.05fr;align-items:start;}
+.gallery figure:nth-child(2) {margin-top:30px;}
+.gallery figure:nth-child(3) {margin-top:60px;}
+.gallery .media-frame {border-radius:8px;}
+.space .gallery #community img {aspect-ratio:5/4;}
+.footer-tagline {font-weight:800;font-size:1.1rem!important;color:var(--forest);}
+.booking-form input,.booking-form textarea,.booking-form select {border-color:#68796b;}
+.form-step {margin:0 0 20px;padding:18px 0 0;min-width:0;border:0;border-top:1px solid var(--line);}
+.form-step legend,#previewTitle {font-size:1.05rem;font-weight:800;color:var(--forest);margin:0 0 8px;padding:0 8px 0 0;}
+.form-step legend span,#previewTitle span {display:inline-grid;place-items:center;width:30px;height:30px;background:var(--lime);border-radius:50%;font-size:.8rem;margin-right:6px;}
+.form-step label:last-child {margin-bottom:0;}
+.field-error {font-weight:700!important;color:#932f27!important;font-size:.82rem!important;}
+.booking-form [aria-invalid="true"] {border:2px solid #932f27;}
+.form-status[data-error] {color:#932f27;}
+#bookingPreview {border-top:1px solid var(--line);padding-top:20px;}
+.summary-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 18px;padding:16px;background:#edf2e7;border-radius:6px;}
+.summary-grid dt {font-size:.78rem;color:var(--muted);}
+.summary-grid dd {margin:3px 0 0;font-size:.95rem;font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap;}
+.summary-notes {grid-column:1/-1;}
+.raw-summary {margin-top:12px;}
+.raw-summary summary {cursor:pointer;padding:10px 0;font-size:.9rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+.raw-summary label {margin-top:8px;}
+@media(max-width:720px){.hero h1{font-size:clamp(3.2rem,11vw,5rem)}.space .gallery{grid-template-columns:1fr 1fr}.gallery figure:nth-child(2),.gallery figure:nth-child(3){margin-top:0}.space .gallery #community img{aspect-ratio:3/2}.service:first-child{padding-left:14px}}
+@media(max-width:400px){.space .gallery{grid-template-columns:1fr}.summary-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(2.9rem,11vw,4rem)}}

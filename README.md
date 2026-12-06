@@ -45,3 +45,7 @@ Optional development tooling: Python, Playwright, Beautiful Soup and Chromium. R
 ## Publication candidate
 
 Use the example-data button to explore the booking demo without real personal information. `vercel.json` defines security headers; verify actual response headers after deployment. `python tests/release_headers.py` checks the configured policy in a local routed browser.
+
+## Brand and booking experience
+
+The official tagline is **Sad? Ayo Padel!**. Original logo, mascot, monogram and favicon remain protected; only supporting imagery and UI may change without separate identity approval. The form groups session details and player details, displays inline validation and only offers copy after a valid structured summary. Raw text remains available for manual copy.

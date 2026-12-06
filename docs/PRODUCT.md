@@ -13,3 +13,7 @@ A live end-time estimate and visual range support choosing a duration. `sessionT
 ## Publication privacy
 
 Use synthetic example data for the portfolio demo. Autofill is discouraged through autocomplete settings (browser behavior may vary). Preparing an inquiry is local; sending through WhatsApp requires a separate explicit action and a configured business number. No live availability or real booking is represented.
+
+## Review-before-copy flow
+
+Select session and timing, enter example player details, review structured summary, then copy (or explicitly open WhatsApp only if configured). Invalid inputs receive contextual errors; updates invalidate the summary. No reservation or availability claim. The official tagline is Sad? Ayo Padel!.
