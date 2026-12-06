@@ -37,3 +37,7 @@ Project assets are included for demonstration. Ownership, licensing and permissi
 ## Full-page layout regression checks
 
 Optional development tooling: Python, Playwright, Beautiful Soup and Chromium. Run `python tests/browser_layout.py` after installing Playwright and beautifulsoup4 and providing Chromium (`CHROMIUM_PATH` if not `/usr/bin/chromium`). Set `SADEL_SCREENSHOTS=1` to capture layout screenshots. The test inlines local source and image files to avoid external network requests; no runtime dependencies are added. See [recorded limitations](docs/TESTING.md).
+
+### Interaction and motion
+
+`motion.js` is an optional progressive enhancement for one-shot scroll entrances and fine-pointer hero pan. CSS transitions communicate control states. Reduced motion disables decorative transforms and entrances; all information and actions remain available. The form uses the shared `sessionTiming` helper for a live simulated end-time estimate (not availability). No additional runtime libraries.

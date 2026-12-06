@@ -42,3 +42,9 @@ Real address, pricing, and Instagram handle are intentionally not invented. Add 
 - Rebuild page structure and stylesheet around product clarity, editorial grid, four visible services, facilities/community imagery, consolidated session facts and a focused inquiry flow.
 - Retain original brand assets and stable validation/service contracts; no carousel, animated ticker, unnecessary duplicated pricing cards or new runtime dependencies.
 - Add full-page local layout/interaction regression test and record limitations; actual live deployment and user research remain unverified.
+
+## 2026-12-06 — Motion and interaction refinement
+
+- Add bounded pointer pan, one-shot narrative entrances, gallery hover, button feedback, menu/FAQ/preview transitions, reading progress and visible service selection.
+- Add live session timing with the same pure rule as booking validation; guard stale asynchronous clipboard feedback.
+- Remove obsolete carousel code; preserve no-JS fallback and live reduced-motion preference. Expand tests to 21 unit checks and full-page browser scenarios.

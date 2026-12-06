@@ -20,3 +20,11 @@ test('latest start ending at closing', () => assert.equal(validate({...good, tim
 test('unsupported duration', () => assert.notEqual(validate({...good, duration:30}, now), ''));
 test('unsupported player count', () => assert.notEqual(validate({...good, players:'6'}, now), ''));
 test('reject invalid minute', () => assert.notEqual(validate({...good, time:'10:60'}, now), ''));
+
+// Live timing and validation share exactly the same time rules.
+const { sessionTiming } = require('../booking-rules.js');
+test('timing opening boundary', () => assert.deepEqual(sessionTiming('06:00',60), {error:'',start:360,end:420}));
+test('timing closing boundary', () => assert.deepEqual(sessionTiming('21:30',90), {error:'',start:1290,end:1380}));
+test('timing rejects overrun', () => assert.match(sessionTiming('21:30',120).error,/melewati/));
+test('timing rejects malformed input', () => assert.notEqual(sessionTiming('10:60',60).error,''));
+test('timing rejects unsupported duration', () => assert.notEqual(sessionTiming('10:00',45).error,''));

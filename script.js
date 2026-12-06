@@ -2,19 +2,12 @@
   'use strict';
 
   const root = document.documentElement;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const progress = document.querySelector('.scroll-progress span');
   const header = document.querySelector('.site-header');
   const menuToggle = document.querySelector('.menu-toggle');
   const mobileMenu = document.querySelector('#mobileMenu');
   const allNavLinks = [...document.querySelectorAll('.desktop-nav a, .mobile-menu a')];
-  const desktopLinks = [...document.querySelectorAll('.desktop-nav a')];
   const sections = [...document.querySelectorAll('main section[id]')];
-  const rail = document.querySelector('[data-rail]');
-  const railFooter = document.querySelector('[data-rail-footer]');
-  const railHint = document.querySelector('[data-rail-hint]');
-  const prev = document.querySelector('[data-prev]');
-  const next = document.querySelector('[data-next]');
   const bookingForm = document.querySelector('#bookingForm');
   const feedback = document.querySelector('#formFeedback');
   const copyBooking = document.querySelector('#copyBooking');
@@ -34,7 +27,7 @@
     if (!progress) return;
     const max = root.scrollHeight - window.innerHeight;
     const pct = max > 0 ? clamp((window.scrollY / max) * 100, 0, 100) : 0;
-    progress.style.width = `${pct}%`;
+    progress.style.transform = `scaleX(${pct / 100})`;
   }
 
   let scrollTicking = false;
@@ -48,6 +41,8 @@
     });
   }, { passive: true });
   updateProgress();
+  window.addEventListener('resize', updateProgress);
+  if ('ResizeObserver' in window) new ResizeObserver(updateProgress).observe(document.body);
 
   function closeMobileMenu() {
     if (!menuToggle || !mobileMenu) return;
@@ -71,7 +66,7 @@
     window.matchMedia('(max-width: 1100px)').addEventListener('change', closeMobileMenu);
   }
   allNavLinks.forEach(link => link.addEventListener('click', () => {
-    if (!mobileMenu?.hidden && mobileMenu.contains(link)) {
+    if (mobileMenu && !mobileMenu.hidden && mobileMenu.contains(link)) {
       closeMobileMenu();
       const destination = document.getElementById(link.hash.slice(1));
       if (destination) {
@@ -100,7 +95,7 @@
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const id = entry.target.id;
-        desktopLinks.forEach(link => {
+        allNavLinks.forEach(link => {
           const active = link.getAttribute('href') === `#${id}`;
           link.classList.toggle('active', active);
           if (active) link.setAttribute('aria-current', 'location');
@@ -117,29 +112,28 @@
     dateInput.min = iso;
   }
 
-  function updateRailControls() {
-    if (!rail || !railFooter) return;
-    const overflow = rail.scrollWidth > rail.clientWidth + 4;
-    railFooter.hidden = !overflow;
-    if (!overflow) return;
-    const max = rail.scrollWidth - rail.clientWidth;
-    if (prev) prev.disabled = rail.scrollLeft <= 4;
-    if (next) next.disabled = rail.scrollLeft >= max - 4;
-    if (railHint) railHint.textContent = 'Geser atau gunakan panah untuk melihat layanan lain';
+  const estimate = document.querySelector('#sessionEstimate');
+  const timingOutput = document.querySelector('#sessionTiming');
+  const range = document.querySelector('#sessionRange');
+  const preview = document.querySelector('#bookingPreview');
+  let revision = 0;
+  const clock = minutes => `${String(Math.floor(minutes / 60)).padStart(2, '0')}.${String(minutes % 60).padStart(2, '0')}`;
+  function updateSession() {
+    const api = window.SadelBookingRules;
+    if (!bookingForm || !estimate || !timingOutput || !range || typeof api?.sessionTiming !== 'function') return;
+    const time = bookingForm.elements.time.value;
+    const duration = Number(bookingForm.elements.duration.value);
+    const timing = api.sessionTiming(time, duration);
+    const text = !time || !duration ? 'Pilih jam mulai dan durasi.' : timing.error || `${clock(timing.start)}–${clock(timing.end)} · ${duration} menit (simulasi)`;
+    if (timingOutput.textContent !== text) timingOutput.textContent = text;
+    const valid = Boolean(time && duration && !timing.error);
+    estimate.dataset.state = !time || !duration ? 'empty' : valid ? 'valid' : 'invalid';
+    range.style.transform = valid ? `translateX(${(timing.start - 360) / 1020 * 100}%) scaleX(${duration / 1020})` : 'scaleX(0)';
+    document.querySelectorAll('.service').forEach(card => {
+      const link = card.querySelector('[data-booking-service]');
+      card.toggleAttribute('data-selected', Boolean(serviceInput?.value && link?.dataset.bookingService === serviceInput.value));
+    });
   }
-
-  if (rail) {
-    const moveRail = direction => {
-      const distance = Math.max(rail.clientWidth * 0.86, 300);
-      rail.scrollBy({ left: direction * distance, behavior: reduceMotion ? 'auto' : 'smooth' });
-    };
-    prev?.addEventListener('click', () => moveRail(-1));
-    next?.addEventListener('click', () => moveRail(1));
-    rail.addEventListener('scroll', updateRailControls, { passive: true });
-    window.addEventListener('resize', updateRailControls);
-    updateRailControls();
-  }
-
   function formatDate(value) {
     if (!value) return '-';
     const date = new Date(`${value}T00:00:00`);
@@ -193,7 +187,7 @@
   }
 
   function showPreview(message) {
-    document.querySelector('#bookingPreview').hidden = false;
+    preview.hidden = false;
     document.querySelector('#bookingMessage').value = message;
   }
 
@@ -209,6 +203,7 @@
     const payload = buildPayload();
     const error = validateBooking(payload);
     if (error) {
+      preview.hidden = true;
       feedback.textContent = error;
       return;
     }
@@ -227,15 +222,19 @@
     const payload = buildPayload();
     const error = validateBooking(payload);
     if (error) {
+      preview.hidden = true;
       feedback.textContent = error;
       return;
     }
     const message = formatMessage(payload);
     showPreview(message);
+    const copyRevision = revision;
     try {
       await navigator.clipboard.writeText(message);
+      if (copyRevision !== revision) return;
       feedback.textContent = 'Ringkasan permintaan sudah disalin.';
     } catch {
+      if (copyRevision !== revision) return;
       const message = document.querySelector('#bookingMessage');
       message.focus(); message.select();
       feedback.textContent = 'Papan klip tidak tersedia. Salin teks yang dipilih secara manual.';
@@ -253,12 +252,18 @@
   });
 
   bookingForm?.addEventListener('input', () => {
+    revision += 1;
     if (feedback) feedback.textContent = '';
-    document.querySelector('#bookingPreview').hidden = true;
+    preview.hidden = true;
+    updateSession();
   });
 
   if (bookingForm && typeof window.SadelBookingRules?.validate === 'function') {
     bookingForm.hidden = false;
+    if (estimate && typeof window.SadelBookingRules.sessionTiming === 'function') {
+      estimate.hidden = false;
+      updateSession();
+    }
     document.querySelector('#bookingUnavailable')?.setAttribute('hidden', '');
   }
 
