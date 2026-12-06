@@ -29,3 +29,7 @@ Baseline: `2ded577d4af42c8110241feea679dfc7685565bb`.
 - These results cover the tested helper and browser entry script with a form fixture, not the full deployed page. Full-page visual regression, responsive layout, keyboard/screen-reader testing, live WhatsApp, performance and deployment security headers remain unverified.
 - Changes: validate actual calendar dates; validate before formatting; gate form display on successful initialization; synchronize service CTA selection and preview; clarify inquiry-only copy; correct hero typo. No new runtime dependencies.
 - Reproduce unit checks with `node --check script.js` and `node --test tests/booking.test.cjs`.
+
+## Content and design pass — 2026-12-06
+
+Baseline f6a2a9c171b40a4ed76946320ee76bdee711de47. Connector-side source checks passed: unique IDs (24), resolved fragment anchors (41), service CTA values match all four option values, local asset references unchanged, rates before process, demo status visible in early hero, Indonesian document language, decorative ticker disabled, form hidden initially, old English UI labels absent (targeted check). These are static checks, not browser or human testing. Existing unit suite unchanged; rerun with Node. Verify keyboard navigation, responsive widths 320/390/768/1100/1440, long Indonesian labels, no-JS menu, focus, image contrast, and browser preview on the full page before claiming visual or production readiness. Live deployment was inaccessible from this environment.

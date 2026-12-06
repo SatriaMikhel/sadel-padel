@@ -8,7 +8,7 @@ A responsive company-profile and booking-inquiry prototype for a padel and commu
 Help prospective visitors discover court rental, coaching and open play, understand the venue concept, and prepare a structured booking inquiry without navigating several separate pages.
 
 ## Design direction
-Forest green, lime accents, sports imagery and editorial typography communicate an approachable community-oriented identity. The page leads from discovery to service selection, practical information, booking and FAQ.
+Forest green, lime accents, sports imagery and editorial typography communicate an approachable community-oriented identity. Indonesian is the interface language; English is reserved for the brand slogan. The hero identifies the product, services, and intended audience; unconfirmed facts are explicitly marked. The page leads from discovery to service selection, practical information, booking and FAQ.
 
 ![Court imagery used in the design](assets/sadel-court.webp)
 
@@ -16,7 +16,7 @@ Forest green, lime accents, sports imagery and editorial typography communicate 
 - Responsive single-page layout with section navigation and service selection.
 - Booking inquiry form with local date/time, duration, contact and required-field validation.
 - Read-only message preview, clipboard copy and optional WhatsApp handoff.
-- Lazy-loaded WebP photography, scroll reveal, reduced-motion support and keyboard focus styles.
+- Lazy-loaded WebP photography, static decorative brand band, reduced-motion support and keyboard focus styles.
 
 ## Implementation
 HTML5, CSS3 and vanilla JavaScript; no build step or backend. `booking-rules.js` isolates validation from the DOM. The browser constructs the inquiry locally. Configure the business number in `script.js` only when a real number is confirmed.
@@ -29,7 +29,7 @@ Run the validation tests with `node --test tests/booking.test.cjs` (Node.js 18+)
 This is a portfolio prototype, not a real-time reservation platform. No availability checks, payments, database, or confirmed reservations. Address, rates, contact number and imagery provenance require confirmation before commercial use. No measured conversion or client outcome is claimed. Times use the visitor's local clock; configure venue timezone before real deployment.
 
 ## Evaluation
-See the test checklist for expected behaviors. Browser, assistive technology and performance measurements must be recorded after execution.
+See [design and content decisions](docs/DESIGN.md), [product scope](docs/PRODUCT.md) and the test checklist for expected behaviors. Browser, assistive technology and performance measurements must be recorded after execution.
 
 ## Credits
 Project assets are included for demonstration. Ownership, licensing and permission for commercial reuse have not been established; confirm before reuse.

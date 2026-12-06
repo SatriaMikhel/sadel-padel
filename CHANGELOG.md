@@ -30,3 +30,9 @@ Open script.js and set SADEL_CONFIG.whatsappNumber using the business number wit
 Example format only: 628xxxxxxxxxx
 
 Real address, pricing, and Instagram handle are intentionally not invented. Add them once confirmed.
+
+## 2026-12-06 — Content clarity and inclusive interaction
+
+- Standardize Indonesian interface language, preserve brand tagline, explain services and simulation status earlier.
+- Clarify inquiry workflow, pricing/location uncertainty, example data and event inquiry.
+- Preserve service values, validation and assets; improve navigation fallback, focus styles and reduce decorative motion.

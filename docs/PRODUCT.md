@@ -1,0 +1,7 @@
+# Product contract
+
+SADEL is a portfolio concept, not an operating venue or reservation service. Intended visitors (hypotheses, not researched personas): newcomer, returning player, group organizer, and reviewer. Tasks: identify what padel and SADEL are, discover services, find known constraints, prepare and copy an inquiry, recover from invalid inputs and unavailable JavaScript/clipboard. Success means a correct local summary, not a booking. No live availability, payments, account, database, confirmed contact, venue address or price.
+
+Architecture: static HTML/CSS/JS, pure validation helper, browser-local state, optional WhatsApp handoff only if a verified number is configured. No runtime dependency, backend or AI is justified for current scope. Privacy: use synthetic data in demo. No claim of safety, commercial readiness or measured outcomes. Before real use confirm legal asset rights, location, tariff, timezone, operating rules and contact; assess server-side availability and privacy only if product scope changes.
+
+Validation plan: five-second comprehension (what/for whom/next action), find services and price/location status, complete inquiry, change service without stale preview, error recovery. Recruit varied users; measure task success and misunderstandings; no results claimed yet.

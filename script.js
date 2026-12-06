@@ -10,19 +10,15 @@
   const allNavLinks = [...document.querySelectorAll('.desktop-nav a, .mobile-menu a')];
   const desktopLinks = [...document.querySelectorAll('.desktop-nav a')];
   const sections = [...document.querySelectorAll('main section[id]')];
-  const revealEls = [...document.querySelectorAll('.reveal')];
   const rail = document.querySelector('[data-rail]');
   const railFooter = document.querySelector('[data-rail-footer]');
   const railHint = document.querySelector('[data-rail-hint]');
-  const railControls = document.querySelector('[data-rail-controls]');
   const prev = document.querySelector('[data-prev]');
   const next = document.querySelector('[data-next]');
   const bookingForm = document.querySelector('#bookingForm');
   const feedback = document.querySelector('#formFeedback');
   const copyBooking = document.querySelector('#copyBooking');
   const dateInput = document.querySelector('input[name="date"]');
-  const timeInput = document.querySelector('input[name="time"]');
-  const durationInput = document.querySelector('select[name="duration"]');
   const serviceInput = document.querySelector('select[name="service"]');
   const year = document.querySelector('#year');
 
@@ -69,7 +65,21 @@
     mobileMenu.hidden = open;
   });
 
-  allNavLinks.forEach(link => link.addEventListener('click', closeMobileMenu));
+  if (menuToggle && mobileMenu && header) {
+    header.classList.add('nav-ready');
+    menuToggle.hidden = false;
+    window.matchMedia('(max-width: 1100px)').addEventListener('change', closeMobileMenu);
+  }
+  allNavLinks.forEach(link => link.addEventListener('click', () => {
+    if (!mobileMenu?.hidden && mobileMenu.contains(link)) {
+      closeMobileMenu();
+      const destination = document.getElementById(link.hash.slice(1));
+      if (destination) {
+        destination.setAttribute('tabindex', '-1');
+        destination.focus({ preventScroll: true });
+      }
+    }
+  }));
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
       closeMobileMenu();
@@ -86,28 +96,19 @@
   }
 
   if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        revealObserver.unobserve(entry.target);
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
-    revealEls.forEach(el => revealObserver.observe(el));
-    root.classList.add('js');
-
     const navObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const id = entry.target.id;
         desktopLinks.forEach(link => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+          const active = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
         });
       });
     }, { rootMargin: '-42% 0px -48% 0px', threshold: 0 });
     sections.forEach(section => navObserver.observe(section));
-  } else {
-    revealEls.forEach(el => el.classList.add('is-visible'));
   }
 
   if (dateInput) {
@@ -124,7 +125,7 @@
     const max = rail.scrollWidth - rail.clientWidth;
     if (prev) prev.disabled = rail.scrollLeft <= 4;
     if (next) next.disabled = rail.scrollLeft >= max - 4;
-    if (railHint) railHint.textContent = 'Geser untuk melihat pilihan lainnya';
+    if (railHint) railHint.textContent = 'Geser atau gunakan panah untuk melihat layanan lain';
   }
 
   if (rail) {
@@ -170,11 +171,11 @@
 
   function formatMessage({ name, date, time, service, duration, players, contact, notes }) {
     return [
-        'Halo SADEL, saya ingin booking sesi padel.',
+        'Halo SADEL, saya ingin mengajukan sesi padel.',
         `Nama: ${name}`,
         `Tanggal: ${formatDate(date)}`,
         `Waktu mulai: ${time || '-'}`,
-        `Sesi: ${service || '-'}`,
+        `Sesi: ${serviceInput?.selectedOptions[0]?.textContent || service || '-'}`,
         `Durasi: ${duration ? `${duration} menit` : '-'}`,
         `Pemain: ${players || '-'}`,
         `Kontak: ${contact || '-'}`,
@@ -185,7 +186,7 @@
   function validateBooking(payload) {
     if (!bookingForm || !bookingForm.checkValidity()) {
       bookingForm?.reportValidity();
-      return 'Lengkapi semua field yang wajib diisi terlebih dahulu.';
+      return 'Lengkapi semua kolom wajib terlebih dahulu.';
     }
 
     return window.SadelBookingRules.validate(payload);
@@ -198,9 +199,8 @@
 
   function openWhatsApp(message) {
     const number = SADEL_CONFIG.whatsappNumber.replace(/\D/g, '');
-    const url = number
-      ? `https://wa.me/${number}?text=${encodeURIComponent(message)}`
-      : `https://wa.me/?text=${encodeURIComponent(message)}`;
+    if (!/^\d{8,15}$/.test(number)) return;
+    const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   }
 
@@ -217,9 +217,9 @@
     showPreview(message);
     if (/^\d{8,15}$/.test(businessNumber)) {
       openWhatsApp(message);
-      feedback.textContent = 'Permintaan disiapkan di WhatsApp. Reservasi belum dikonfirmasi.';
+      feedback.textContent = 'Permintaan disiapkan untuk WhatsApp. Pemesanan belum dikonfirmasi.';
     } else {
-      feedback.textContent = 'Demo: permintaan siap disalin. Nomor bisnis belum dikonfigurasi; tidak ada pesan yang dikirim.';
+      feedback.textContent = 'Ringkasan siap disalin. Ini demo; tidak ada pesan yang dikirim.';
     }
   });
 
@@ -234,11 +234,11 @@
     showPreview(message);
     try {
       await navigator.clipboard.writeText(message);
-      feedback.textContent = 'Detail booking sudah disalin.';
+      feedback.textContent = 'Ringkasan permintaan sudah disalin.';
     } catch {
       const message = document.querySelector('#bookingMessage');
       message.focus(); message.select();
-      feedback.textContent = 'Clipboard tidak tersedia. Salin teks yang dipilih secara manual.';
+      feedback.textContent = 'Papan klip tidak tersedia. Salin teks yang dipilih secara manual.';
     }
   });
 
