@@ -8,7 +8,7 @@ A responsive company-profile and booking-inquiry prototype for a padel and commu
 Help prospective visitors discover court rental, coaching and open play, understand the venue concept, and prepare a structured booking inquiry without navigating several separate pages.
 
 ## Design direction
-Forest green, lime accents, sports imagery and editorial typography communicate an approachable community-oriented identity. Indonesian is the interface language; English is reserved for the brand slogan. The hero identifies the product, services, and intended audience; unconfirmed facts are explicitly marked. The page leads from discovery to service selection, practical information, booking and FAQ.
+Forest green, lime accents, sports imagery and editorial typography communicate an approachable community-oriented identity. Indonesian is the interface language; English is reserved for the brand slogan. The hero identifies the product, services, and intended audience; unconfirmed facts are explicitly marked. The page leads from discovery to service selection, facilities, practical session information, inquiry and FAQ. The responsive editorial grid uses visible service choices instead of a carousel.
 
 ![Court imagery used in the design](assets/sadel-court.webp)
 
@@ -16,7 +16,7 @@ Forest green, lime accents, sports imagery and editorial typography communicate 
 - Responsive single-page layout with section navigation and service selection.
 - Booking inquiry form with local date/time, duration, contact and required-field validation.
 - Read-only message preview, clipboard copy and optional WhatsApp handoff.
-- Lazy-loaded WebP photography, static decorative brand band, reduced-motion support and keyboard focus styles.
+- Lazy-loaded WebP photography, reduced-motion support and keyboard focus styles.
 
 ## Implementation
 HTML5, CSS3 and vanilla JavaScript; no build step or backend. `booking-rules.js` isolates validation from the DOM. The browser constructs the inquiry locally. Configure the business number in `script.js` only when a real number is confirmed.
@@ -33,3 +33,7 @@ See [design and content decisions](docs/DESIGN.md), [product scope](docs/PRODUCT
 
 ## Credits
 Project assets are included for demonstration. Ownership, licensing and permission for commercial reuse have not been established; confirm before reuse.
+
+## Full-page layout regression checks
+
+Optional development tooling: Python, Playwright, Beautiful Soup and Chromium. Run `python tests/browser_layout.py` after installing Playwright and beautifulsoup4 and providing Chromium (`CHROMIUM_PATH` if not `/usr/bin/chromium`). Set `SADEL_SCREENSHOTS=1` to capture layout screenshots. The test inlines local source and image files to avoid external network requests; no runtime dependencies are added. See [recorded limitations](docs/TESTING.md).

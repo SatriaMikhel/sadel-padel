@@ -1,18 +1,13 @@
-# SADEL — Design & content contract
+# SADEL — Sport editorial design contract
 
-Basis: Universal Engineering & Design Knowledge Base V6 (01–15, 19–20); V5 (02–06, 13–15); V4 P08–P12; V3 02–07, 09; V2 XIV–XXIX; V1 color, typography, proportion, Gestalt, logo, KISS and visual hierarchy. This is a selection of relevant principles, not certification or a claim to have applied unrelated domains.
+## Brief and choice
+User authorized a substantial redesign. Audience hypotheses: newcomers, players, group organizers and portfolio reviewers. Primary job: understand the offer, choose an appropriate service, learn known constraints and try an inquiry without mistaking it for a reservation. Brand direction: approachable sport editorial, not generic luxury or a dashboard. Compared keeping the previous rounded-page/card/carousel layout, rebuilding around an immersive full-bleed photographic story, and a readable split editorial composition. Selected editorial composition because the hero communicates product independently of image contrast, service choices are directly visible, and fewer repeated blocks reduce scanning. This is a design judgment, not an A/B result.
 
-## Visual thesis
-An approachable sports/community concept. Preserve forest green, lime, logo, photographs and editorial scale. Make what, who and next action visible before decorative copy. Primary action: Ajukan pemesanan. Secondary: Lihat layanan. Specific service CTAs select only their service; general CTAs preserve current input.
+## System
+Forest #203728 and ink #16271b; lime #c5eb48 primary action and accent on dark; paper #f6f5ed; muted #46564b; green heading accent #426a37. Native sans-serif typography, responsive h1/h2 scale, 16px body and form controls. One small corner radius, consistent gutters, section spacing, borders instead of repetitive cards. No infinite decoration; button color transition and reduced motion. Images retain original paths and use aspect ratios informed by inspection of actual assets. Photo concept not verified venue evidence; no text placed over photographs. Logo and imagery show different graphic treatments; reconcile only when approved asset source/licensing is available.
 
-## Language
-Indonesian for navigation, explanatory copy, forms, validation and feedback. English only for the intentional slogan, marked lang=en; brand names retained. Neutral, concise, no slang that assumes expertise. Service labels: Sewa lapangan, Pelatihan, Main bersama, Acara kelompok. Keep stable internal service values for existing validation.
+## Information architecture and language
+Hero → practical facts → padel explanation → four services → facilities/community → session facts → inquiry steps/form → FAQ → footer. Use Indonesian for interface and communication. English only for the brand name or intentional slogan; slogan marked lang=en. CTA terms indicate demo: Coba pemesanan. Specific service links retain stable internal enum values. Preserve deep-link IDs home/about/play/space/community/process/rates/booking/faq/contact. General inquiry leaves current selection unchanged. Native details/labels/anchors; menu with JS and visible links without JS; form hidden until validator initialization. Screen reader and user testing remain pending.
 
-## Information architecture
-Hero → about and practical facts → services → facilities → community → prices → process → inquiry → FAQ → contact. Explicit demo status, unknown pricing/location and conceptual imagery. Hours are simulation rules, not verified opening times. Do not invent facts, testimonials, conversion or licensing.
-
-## Interaction and tokens
-Preserve existing palette and radius; primary lime/ink, secondary white/forest, dark forest section. Visible focus on light and dark surfaces. 16px form controls, clear labels, optional notes, time help. Native anchors/details/selects/buttons. Static brand band instead of infinite motion. Content visible without reveal observer; navigation falls back to visible links if script is missing. Form stays hidden until initialized. Mobile navigation returns focus to destination. Reduced motion applies to transitions as well as animation.
-
-## Verification
-Heuristic review only; full page screenshots, zoom/reflow, contrast on actual image backgrounds, screen reader, human task testing, production headers and performance are release follow-ups. Do not infer conversion from this change. See TESTING.md.
+## Decisions and acceptance
+V6 §01–15 and §19; V5 §02–05 and §13; V4 P08–P12; V3 visual principles, IA, responsive and audit; V1–V2 DKV fundamentals, visual literacy, Gestalt and readability. No new backend/framework/AI: no demonstrated product need. Correctness invariant: accepted calendar date, session/duration/player/contact validation, localized preview, clipboard fallback, no external message with empty business number. Validate with existing Node tests plus browser-layout test. Review at 320–1920px; actual asset composition and deployment performance to be verified. No commercial readiness or conversion claim.

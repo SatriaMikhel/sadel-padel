@@ -36,3 +36,9 @@ Real address, pricing, and Instagram handle are intentionally not invented. Add 
 - Standardize Indonesian interface language, preserve brand tagline, explain services and simulation status earlier.
 - Clarify inquiry workflow, pricing/location uncertainty, example data and event inquiry.
 - Preserve service values, validation and assets; improve navigation fallback, focus styles and reduce decorative motion.
+
+## 2026-12-06 — Sport editorial redesign
+
+- Rebuild page structure and stylesheet around product clarity, editorial grid, four visible services, facilities/community imagery, consolidated session facts and a focused inquiry flow.
+- Retain original brand assets and stable validation/service contracts; no carousel, animated ticker, unnecessary duplicated pricing cards or new runtime dependencies.
+- Add full-page local layout/interaction regression test and record limitations; actual live deployment and user research remain unverified.
