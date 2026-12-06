@@ -56,3 +56,7 @@ Baseline: a786baa04d038b2882a0fa7c0c5a92e14ec58b64. Actual local Node.js 22.16.0
 ## Publication candidate — 2026-12-06
 
 The prior local release evaluation reported 21/21 unit tests, nine viewport checks (320–1920 px), 32 resolved fragment links and zero page errors in the tested scenarios. Browser layout testing used the new actual concept images, not placeholders. Example data, session timing, preview, clipboard, motion, reduced motion and no-JS fallback were exercised. A local routed header regression test is included; live Vercel response headers, deployment, real-user comprehension, screen readers and measured Core Web Vitals remain unverified. This entry records prior local results, not a new execution on GitHub.
+
+## Brand identity restoration — 2026-12-06
+
+Scope: restore the original header monogram, footer logo and favicon; no JavaScript or booking-rule changes. Verify original image paths and blob hashes against the pre-release commit. New concept photography and social preview retained. Full browser regression and deployed visual verification not rerun for this correction.

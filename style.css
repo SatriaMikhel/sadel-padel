@@ -778,10 +778,6 @@ p {
 .hero-photo img {object-position:36% center;}
 .gallery {grid-template-columns:1.1fr 1fr 1.1fr;}
 .gallery img,.gallery-main img,.gallery #community img {aspect-ratio:4/3;object-position:center;}
-.footer .footer-brand {display:inline-flex;align-items:center;gap:12px;padding:0;min-height:48px;}
-.footer .footer-brand img {width:54px;height:54px;}
-.footer .footer-brand strong {font-size:1.5rem;}
-.footer .footer-brand span {font-size:.65rem;}
 .sample-button {display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;margin:0 0 16px;border:1px solid #879789;border-radius:var(--radius);background:#edf2e7;color:var(--ink);font-weight:700;font-size:.9rem;}
 .sample-button:hover {background:#e0ebd7;}
 #sendWhatsApp {margin-top:12px;}

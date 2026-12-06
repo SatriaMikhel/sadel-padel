@@ -32,7 +32,7 @@ This is a portfolio prototype, not a real-time reservation platform. No availabi
 See [design and content decisions](docs/DESIGN.md), [product scope](docs/PRODUCT.md) and the test checklist for expected behaviors. Browser, assistive technology and performance measurements must be recorded after execution.
 
 ## Credits
-The active rally, clubhouse, racket and friends photographs are AI-generated concept imagery, not actual facilities or customers. The new SVG mark and social preview were created for this project. Legacy assets remain in the repository; confirm rights before commercial reuse.
+The active rally, clubhouse, racket and friends photographs are AI-generated concept imagery, not actual facilities or customers. The social preview was created for this project. The original SADEL logo, monogram and favicon are retained as the brand identity; confirm asset rights before commercial reuse.
 
 ## Full-page layout regression checks
 

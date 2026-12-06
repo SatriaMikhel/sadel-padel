@@ -54,3 +54,7 @@ Real address, pricing, and Instagram handle are intentionally not invented. Add 
 - Replace active photography with four coordinated AI-generated WebP concept images; add a unified SVG mark and social-sharing card.
 - Add example-data action, disable requested personal autofill, separate summary generation from optional explicit WhatsApp handoff.
 - Add canonical and Open Graph metadata, Vercel security headers and local header regression test.
+
+## 2026-12-06 — Restore original brand identity
+
+- Restore the original logo, monogram and favicon at the owner's request; retain all new photography, social preview, interaction and release safeguards. Remove the unapproved replacement SVG from the active tree.
