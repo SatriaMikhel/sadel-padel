@@ -14,8 +14,8 @@ def load(page, scripts=True):
  for name in ('booking-rules.js','script.js','motion.js'):
   html=html.replace(f'<script src="{name}" defer></script>', '<script>'+ (p/name).read_text()+'</script>' if scripts else '')
  for f in (p/'assets').iterdir():
-  mime='image/webp' if f.suffix=='.webp' else 'image/png'
-  html=html.replace('assets/'+f.name,'data:'+mime+';base64,'+base64.b64encode(f.read_bytes()).decode())
+  mime={'.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.jpg':'image/jpeg'}[f.suffix]
+  html=html.replace('src="assets/'+f.name+'"','src="data:'+mime+';base64,'+base64.b64encode(f.read_bytes()).decode()+'"')
  page.set_content(html,wait_until='load')
 print('Static structure: PASS',len(ids),'IDs',len(soup.select('a[href^="#"]')),'anchors')
 with sync_playwright() as pw:
@@ -31,10 +31,11 @@ with sync_playwright() as pw:
    assert page.locator('.menu-toggle').is_visible();page.locator('.menu-toggle').click();assert page.locator('#mobileMenu').is_visible();page.keyboard.press('Escape');assert page.locator('#mobileMenu').is_hidden();assert page.locator('.menu-toggle').evaluate('(e)=>e===document.activeElement')
   else: assert page.locator('.desktop-nav').is_visible() and page.locator('.menu-toggle').is_hidden()
   if w in [390,1440]:
-   page.evaluate("async ()=>{for(const i of document.images){i.loading='eager';await i.decode().catch(()=>{})}}");page.screenshot(path=str(p/f'layout-{w}.png'),full_page=True) if os.environ.get('SADEL_SCREENSHOTS')=='1' else None
+   assert page.evaluate("async ()=>{for(const i of document.images){i.loading='eager';await i.decode();if(!i.naturalWidth)return false;}return true}");page.screenshot(path=str(p/f'layout-{w}.png'),full_page=True) if os.environ.get('SADEL_SCREENSHOTS')=='1' else None
   page.close();print(f'Width {w}: no horizontal overflow, navigation/form visible PASS')
  page=b.new_page(viewport={'width':390,'height':844},reduced_motion='reduce');page.on('pageerror',lambda e:errors.append(str(e)));load(page)
  page.locator('.menu-toggle').click();page.locator('#mobileMenu a[href="#play"]').click();assert page.locator('#mobileMenu').is_hidden();assert page.locator('#play').evaluate('(e)=>e===document.activeElement')
+ page.locator('#fillExample').click();assert page.locator('input[name=contact]').input_value()=='0000000000';assert page.locator('input[name=name]').input_value()=='Pemain Contoh';assert page.locator('#sendWhatsApp').is_hidden();page.locator('button[type=submit]').click();assert page.locator('#bookingPreview').is_visible();assert page.locator('#sendWhatsApp').is_hidden();print('Sample form and preview-only handoff PASS')
  for service,label in [('Court rental','Sewa lapangan'),('Coaching','Pelatihan'),('Open play','Main bersama'),('Event','Acara kelompok')]:
   page.locator(f'[data-booking-service="{service}"]').first.click();assert page.locator('select[name=service]').input_value()==service
   page.locator('input[name=name]').fill('Demo');page.locator('input[name=date]').fill(str(date.today()+timedelta(days=2)));page.locator('input[name=time]').fill('10:00');page.locator('select[name=duration]').select_option('60');page.locator('select[name=players]').select_option('4');page.locator('input[name=contact]').fill('081234567890');page.locator('button[type=submit]').click();assert page.locator('#bookingPreview').is_visible();assert f'Sesi: {label}' in page.locator('#bookingMessage').input_value();assert 'tidak ada pesan' in page.locator('#formFeedback').inner_text()

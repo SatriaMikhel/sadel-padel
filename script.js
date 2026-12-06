@@ -116,6 +116,7 @@
   const timingOutput = document.querySelector('#sessionTiming');
   const range = document.querySelector('#sessionRange');
   const preview = document.querySelector('#bookingPreview');
+  const sendWhatsApp = document.querySelector('#sendWhatsApp');
   let revision = 0;
   const clock = minutes => `${String(Math.floor(minutes / 60)).padStart(2, '0')}.${String(minutes % 60).padStart(2, '0')}`;
   function updateSession() {
@@ -189,13 +190,10 @@
   function showPreview(message) {
     preview.hidden = false;
     document.querySelector('#bookingMessage').value = message;
-  }
-
-  function openWhatsApp(message) {
-    const number = SADEL_CONFIG.whatsappNumber.replace(/\D/g, '');
-    if (!/^\d{8,15}$/.test(number)) return;
-    const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    if (sendWhatsApp && /^\d{8,15}$/.test(businessNumber)) {
+      sendWhatsApp.href = `https://wa.me/${businessNumber}?text=${encodeURIComponent(message)}`;
+      sendWhatsApp.hidden = false;
+    }
   }
 
   bookingForm?.addEventListener('submit', event => {
@@ -211,8 +209,7 @@
     const message = formatMessage(payload);
     showPreview(message);
     if (/^\d{8,15}$/.test(businessNumber)) {
-      openWhatsApp(message);
-      feedback.textContent = 'Permintaan disiapkan untuk WhatsApp. Pemesanan belum dikonfirmasi.';
+      feedback.textContent = 'Periksa ringkasan sebelum membuka WhatsApp. Pemesanan belum dikonfirmasi.';
     } else {
       feedback.textContent = 'Ringkasan siap disalin. Ini demo; tidak ada pesan yang dikirim.';
     }
@@ -251,10 +248,21 @@
     });
   });
 
+  document.querySelector('#fillExample')?.addEventListener('click', () => {
+    if (!bookingForm) return;
+    const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+    const localDate = new Date(tomorrow.getTime() - tomorrow.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    const sample = {name:'Pemain Contoh',date:localDate,time:'10:00',service:'Court rental',duration:'60',players:'4',contact:'0000000000'};
+    for (const [name,value] of Object.entries(sample)) {const field=bookingForm.elements.namedItem(name);if(field && !field.value) field.value=value;}
+    bookingForm.dispatchEvent(new Event('input',{bubbles:true}));
+    feedback.textContent = 'Kolom kosong diisi dengan data contoh. Periksa detail sebelum menyiapkan ringkasan.';
+  });
+
   bookingForm?.addEventListener('input', () => {
     revision += 1;
     if (feedback) feedback.textContent = '';
     preview.hidden = true;
+    if (sendWhatsApp) { sendWhatsApp.hidden = true; sendWhatsApp.href = '#booking'; }
     updateSession();
   });
 

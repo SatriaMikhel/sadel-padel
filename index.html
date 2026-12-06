@@ -8,8 +8,20 @@
 <meta property="og:title" content="SADEL — Sad? Ayo Padel!">
 <meta property="og:description" content="Kenali padel, pilih sesi, dan coba alur pemesanan SADEL.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:url" content="https://sadel-padel.vercel.app/">
+<meta property="og:site_name" content="SADEL">
+<meta property="og:image" content="https://sadel-padel.vercel.app/assets/sadel-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SADEL — Main padel, lebih seru bersama. Konsep portofolio.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SADEL — Ruang bermain padel">
+<meta name="twitter:description" content="Konsep klub padel dan simulasi pemesanan.">
+<meta name="twitter:image" content="https://sadel-padel.vercel.app/assets/sadel-share.jpg">
+<link rel="canonical" href="https://sadel-padel.vercel.app/">
 <title>SADEL — Ruang bermain padel</title>
-<link rel="icon" href="assets/sadel-favicon.png" type="image/png">
+<link rel="icon" href="assets/sadel-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,7 +29,7 @@
 <a class="skip-link" href="#main">Lewati ke konten utama</a>
 <header class="site-header" id="top">
 <div class="wrap nav-row">
-<a class="brand" href="#home" aria-label="SADEL, beranda"><img src="assets/sadel-monogram.webp" alt="" width="44" height="44"><strong>SADEL<span>PADEL CLUB</span></strong></a>
+<a class="brand" href="#home" aria-label="SADEL, beranda"><img src="assets/sadel-mark.svg" alt="" width="44" height="44"><strong>SADEL<span>PADEL CLUB</span></strong></a>
 <nav class="desktop-nav" aria-label="Navigasi utama"><a href="#about">Tentang</a><a href="#play">Layanan</a><a href="#space">Fasilitas</a><a href="#rates">Info sesi</a><a href="#faq">Pertanyaan</a>
 </nav>
 <div class="nav-actions"><a class="button primary" href="#booking">Coba pemesanan <span aria-hidden="true">↗</span></a><button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu" hidden>Menu</button>
@@ -35,10 +47,10 @@
 <p class="lead">Sewa lapangan, belajar bersama pelatih, atau temukan teman bermain. SADEL dirancang untuk pemula dan pemain berpengalaman.</p>
 <div class="actions"><a class="button primary" href="#booking">Coba pemesanan <span aria-hidden="true">↗</span></a><a class="button secondary" href="#play">Jelajahi layanan <span aria-hidden="true">↓</span></a>
 </div>
-<p class="hero-note">Ini prototipe, bukan tempat bermain yang sudah beroperasi. Tidak ada reservasi nyata.</p>
+<p class="hero-note">Jelajahi konsep SADEL dan coba simulasi pemesanan, tanpa reservasi nyata.</p>
 </div>
-<figure class="hero-photo"><div class="media-frame"><img src="assets/sadel-court.webp" width="1536" height="1024" alt="Visual konsep lapangan padel dalam ruangan" fetchpriority="high" decoding="async"></div>
-<figcaption><span>01 / Konsep lapangan</span><span lang="en">Play. Connect. Repeat.</span>
+<figure class="hero-photo"><div class="media-frame"><img src="assets/sadel-rally.webp" width="768" height="512" alt="Ilustrasi dua pemain bersiap memukul bola di lapangan padel" fetchpriority="high" decoding="async"></div>
+<figcaption><span>01 / Energi permainan</span><span lang="en">Play. Connect. Repeat.</span>
 </figcaption>
 </figure>
 </section>
@@ -109,16 +121,16 @@
 <h2>Bukan sekadar<br><em>lapangan.</em>
 </h2>
 </div>
-<p>Konsep ruang untuk bermain, beristirahat, dan berbincang. Gambar adalah visual konsep; fasilitas belum dikonfirmasi.</p>
+<p>Konsep ruang untuk bermain, beristirahat, dan berbincang. Ilustrasi dibuat dengan AI untuk konsep ini, bukan dokumentasi fasilitas nyata.</p>
 </div>
 <div class="gallery">
-<figure class="gallery-main"><div class="media-frame"><img src="assets/sadel-lounge.webp" width="1448" height="1086" alt="Visual konsep area santai dan resepsionis" loading="lazy" decoding="async"></div>
+<figure class="gallery-main"><div class="media-frame"><img src="assets/sadel-clubhouse.webp" width="768" height="512" alt="Ilustrasi ruang santai hijau dan krem menghadap lapangan" loading="lazy" decoding="async"></div>
 <figcaption>01 / Ruang santai</figcaption>
 </figure>
-<figure><div class="media-frame"><img src="assets/sadel-gear.webp" width="1122" height="1402" alt="Raket dan bola padel" loading="lazy" decoding="async"></div>
+<figure><div class="media-frame"><img src="assets/sadel-racket.webp" width="768" height="512" alt="Ilustrasi raket padel hijau dan bola di atas lapangan" loading="lazy" decoding="async"></div>
 <figcaption>02 / Perlengkapan</figcaption>
 </figure>
-<figure id="community"><div class="media-frame"><img src="assets/sadel-community.webp" width="1536" height="1024" alt="Visual konsep pemain padel di lapangan" loading="lazy" decoding="async"></div>
+<figure id="community"><div class="media-frame"><img src="assets/sadel-friends.webp" width="768" height="512" alt="Ilustrasi tiga pemain berbincang di tepi lapangan" loading="lazy" decoding="async"></div>
 <figcaption>03 / Bermain bersama</figcaption>
 </figure>
 </div>
@@ -171,10 +183,11 @@
 </ol>
 <p id="bookingUnavailable">Formulir membutuhkan JavaScript. Jika tidak muncul, muat ulang halaman.</p>
 </div>
-<form class="booking-form" id="bookingForm" novalidate hidden>
+<form class="booking-form" id="bookingForm" autocomplete="off" novalidate hidden>
 <h3>Permintaan pemesanan</h3>
 <p class="form-note">Gunakan nama dan nomor contoh, bukan data pribadi asli. Ringkasan dibuat di perangkat. Semua kolom wajib kecuali catatan.</p>
-<label>Nama<input name="name" type="text" autocomplete="name" maxlength="100" placeholder="Contoh: Andi" required>
+<button class="sample-button" id="fillExample" type="button">Isi data contoh <span aria-hidden="true">↗</span></button>
+<label>Nama<input name="name" type="text" autocomplete="off" maxlength="100" placeholder="Contoh: Andi" required>
 </label>
 <div class="form-grid">
 <label>Tanggal<input name="date" type="date" required>
@@ -191,7 +204,7 @@
 <div class="form-grid">
 <label>Jumlah pemain<select name="players" required><option value="">Pilih jumlah</option><option>2</option><option>3</option><option>4</option><option>5+</option></select>
 </label>
-<label>Nomor kontak<input name="contact" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="081234567890" required>
+<label>Nomor kontak<input name="contact" type="tel" autocomplete="off" inputmode="tel" maxlength="30" placeholder="0000000000" required>
 </label>
 </div>
 <div class="session-estimate" id="sessionEstimate" hidden>
@@ -207,6 +220,7 @@
 <div id="bookingPreview" hidden>
 <label>Ringkasan permintaan<textarea id="bookingMessage" rows="8" readonly></textarea>
 </label>
+<a class="button secondary" id="sendWhatsApp" href="#booking" target="_blank" rel="noopener noreferrer" hidden>Buka WhatsApp untuk mengirim <span aria-hidden="true">↗</span></a>
 </div>
 </form>
 </div>
@@ -228,7 +242,7 @@
 <p>Umumnya empat orang, dua pemain pada setiap sisi lapangan.</p>
 </details>
 <details><summary>Apakah formulir ini benar-benar memesan lapangan?</summary>
-<p>Tidak. Formulir hanya menyiapkan ringkasan contoh. Tidak ada reservasi atau pengiriman otomatis selama nomor bisnis belum dikonfigurasi.</p>
+<p>Tidak. Formulir hanya menyiapkan ringkasan contoh. Tidak ada reservasi nyata atau pengiriman otomatis.</p>
 </details>
 <details><summary>Di mana lokasi dan berapa tarifnya?</summary>
 <p>Alamat, tarif, dan nomor bisnis belum tersedia karena SADEL merupakan konsep portofolio.</p>
@@ -238,9 +252,9 @@
 </main>
 <footer id="contact" class="footer">
 <div class="wrap footer-grid">
-<div><img src="assets/sadel-logo.webp" width="699" height="609" alt="Logo SADEL — Sad? Ayo Padel!" loading="lazy" decoding="async">
+<div><a class="brand footer-brand" href="#home" aria-label="SADEL, beranda"><img src="assets/sadel-mark.svg" width="64" height="64" alt=""><strong>SADEL<span>PADEL CLUB</span></strong></a>
 <p lang="en">Play. Connect. Repeat.</p>
-<p>Konsep merek dan prototipe pemesanan.</p>
+<p>Sad? Ayo Padel! · Konsep merek dan prototipe pemesanan.</p>
 </div>
 <div>
 <h2>Jelajahi</h2>

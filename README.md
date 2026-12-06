@@ -10,7 +10,7 @@ Help prospective visitors discover court rental, coaching and open play, underst
 ## Design direction
 Forest green, lime accents, sports imagery and editorial typography communicate an approachable community-oriented identity. Indonesian is the interface language; English is reserved for the brand slogan. The hero identifies the product, services, and intended audience; unconfirmed facts are explicitly marked. The page leads from discovery to service selection, facilities, practical session information, inquiry and FAQ. The responsive editorial grid uses visible service choices instead of a carousel.
 
-![Court imagery used in the design](assets/sadel-court.webp)
+![Court imagery used in the design](assets/sadel-rally.webp)
 
 ## Features
 - Responsive single-page layout with section navigation and service selection.
@@ -19,7 +19,7 @@ Forest green, lime accents, sports imagery and editorial typography communicate 
 - Lazy-loaded WebP photography, reduced-motion support and keyboard focus styles.
 
 ## Implementation
-HTML5, CSS3 and vanilla JavaScript; no build step or backend. `booking-rules.js` isolates validation from the DOM. The browser constructs the inquiry locally. Configure the business number in `script.js` only when a real number is confirmed.
+HTML5, CSS3 and vanilla JavaScript; no build step or backend. `booking-rules.js` isolates validation from the DOM. The browser constructs the inquiry locally. Configure the business number in `script.js` only when a real number is confirmed. Preparing a summary does not send a message; WhatsApp is a separate explicit action.
 
 ## Run locally
 Open `index.html`, or run `python -m http.server 8000` and open http://localhost:8000.
@@ -32,7 +32,7 @@ This is a portfolio prototype, not a real-time reservation platform. No availabi
 See [design and content decisions](docs/DESIGN.md), [product scope](docs/PRODUCT.md) and the test checklist for expected behaviors. Browser, assistive technology and performance measurements must be recorded after execution.
 
 ## Credits
-Project assets are included for demonstration. Ownership, licensing and permission for commercial reuse have not been established; confirm before reuse.
+The active rally, clubhouse, racket and friends photographs are AI-generated concept imagery, not actual facilities or customers. The new SVG mark and social preview were created for this project. Legacy assets remain in the repository; confirm rights before commercial reuse.
 
 ## Full-page layout regression checks
 
@@ -41,3 +41,7 @@ Optional development tooling: Python, Playwright, Beautiful Soup and Chromium. R
 ### Interaction and motion
 
 `motion.js` is an optional progressive enhancement for one-shot scroll entrances and fine-pointer hero pan. CSS transitions communicate control states. Reduced motion disables decorative transforms and entrances; all information and actions remain available. The form uses the shared `sessionTiming` helper for a live simulated end-time estimate (not availability). No additional runtime libraries.
+
+## Publication candidate
+
+Use the example-data button to explore the booking demo without real personal information. `vercel.json` defines security headers; verify actual response headers after deployment. `python tests/release_headers.py` checks the configured policy in a local routed browser.

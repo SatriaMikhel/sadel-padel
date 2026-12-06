@@ -48,3 +48,9 @@ Real address, pricing, and Instagram handle are intentionally not invented. Add 
 - Add bounded pointer pan, one-shot narrative entrances, gallery hover, button feedback, menu/FAQ/preview transitions, reading progress and visible service selection.
 - Add live session timing with the same pure rule as booking validation; guard stale asynchronous clipboard feedback.
 - Remove obsolete carousel code; preserve no-JS fallback and live reduced-motion preference. Expand tests to 21 unit checks and full-page browser scenarios.
+
+## 2026-12-06 — Publication release candidate
+
+- Replace active photography with four coordinated AI-generated WebP concept images; add a unified SVG mark and social-sharing card.
+- Add example-data action, disable requested personal autofill, separate summary generation from optional explicit WhatsApp handoff.
+- Add canonical and Open Graph metadata, Vercel security headers and local header regression test.

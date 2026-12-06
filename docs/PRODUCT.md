@@ -9,3 +9,7 @@ Validation plan: five-second comprehension (what/for whom/next action), find ser
 ## Session estimate
 
 A live end-time estimate and visual range support choosing a duration. `sessionTiming` and `validate` share rules; the estimate is a simulated interval only, not a reservation or a claim that the date is valid/available. The date and contact are checked at submission. Clipboard completion from an outdated form revision must not replace current feedback.
+
+## Publication privacy
+
+Use synthetic example data for the portfolio demo. Autofill is discouraged through autocomplete settings (browser behavior may vary). Preparing an inquiry is local; sending through WhatsApp requires a separate explicit action and a configured business number. No live availability or real booking is represented.
