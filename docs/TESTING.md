@@ -19,3 +19,13 @@ Source snapshot: `4a4a51292ea402be778c6c8f4ec2f6c8d1db0d58`.
 - Browser entry script parsed successfully.
 - Static scan found no unresolved local asset filenames, duplicate HTML IDs or unresolved internal anchor targets.
 - Browser, deployment, visual, accessibility and Lighthouse checks remain pending: the testing environment could not reach the live site or clone the repository.
+
+## V6 engineering audit — 2026-12-06
+
+Baseline: `2ded577d4af42c8110241feea679dfc7685565bb`.
+
+- Node.js 22.16.0: original tests 8/8 passed; expanded suite before the fix 15/16 passed (invalid calendar date reproduced); patched suite 16/16 passed, including Asia/Makassar and America/New_York runs.
+- Chromium 144.0.7559.96 with Playwright: local form fixture passed preview, service selection/preview invalidation, extreme date, no-JavaScript and missing-validator cases; clipboard success/denial were stubbed. No real messages were sent.
+- These results cover the tested helper and browser entry script with a form fixture, not the full deployed page. Full-page visual regression, responsive layout, keyboard/screen-reader testing, live WhatsApp, performance and deployment security headers remain unverified.
+- Changes: validate actual calendar dates; validate before formatting; gate form display on successful initialization; synchronize service CTA selection and preview; clarify inquiry-only copy; correct hero typo. No new runtime dependencies.
+- Reproduce unit checks with `node --check script.js` and `node --test tests/booking.test.cjs`.

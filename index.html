@@ -11,7 +11,6 @@
   <title>SADEL — Sad? Ayo Padel!</title>
   <link rel="icon" type="image/png" href="assets/sadel-favicon.png">
   <link rel="preload" as="image" href="assets/sadel-court.webp" fetchpriority="high">
-  <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -36,7 +35,7 @@
 
         <div class="nav-actions">
           <a class="text-link desktop-only" href="#contact">Contact</a>
-          <a class="btn btn-small btn-primary" href="#booking">Book a court <span>→</span></a>
+          <a class="btn btn-small btn-primary" href="#booking" data-booking-service="Court rental">Book a court <span>→</span></a>
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu">
             <span></span><span></span><span></span>
           </button>
@@ -79,14 +78,14 @@
               <h1 id="heroTitle">PLAY.<br><em>CONNECT.</em><br>REPEAT.</h1>
               <p class="hero-lead">Tempat bermain yang terasa mudah sejak pertama datang — pilih sesi, masuk court, dan nikmati rally tanpa ribet.</p>
               <div class="hero-actions">
-                <a class="btn btn-primary" href="#booking">Book a court <span>→</span></a>
+                <a class="btn btn-primary" href="#booking" data-booking-service="Court rental">Book a court <span>→</span></a>
                 <a class="hero-secondary" href="#about">Kenal SADEL <span>↓</span></a>
               </div>
             </div>
 
             <div class="hero-bottom">
               <span>PADEL SPACE</span>
-              <span>PALY • CONNECT • REPEAT</span>
+              <span>PLAY • CONNECT • REPEAT</span>
               <a href="#about" aria-label="Scroll ke About">Scroll <span>↓</span></a>
             </div>
           </div>
@@ -149,7 +148,7 @@
               <article class="play-card play-card-highlight reveal from-left">
                 <div class="card-index"><span>01</span><span class="card-dot" aria-hidden="true"></span></div>
                 <div class="card-body"><h3>Court rental</h3><p>Untuk casual game, sesi rutin, atau pertandingan kecil bersama teman.</p></div>
-                <a class="card-link" href="#booking">Book a court <span>→</span></a>
+                <a class="card-link" href="#booking" data-booking-service="Court rental">Book a court <span>→</span></a>
               </article>
               <article class="play-card reveal" data-reveal-delay="1">
                 <div class="card-index"><span>02</span><span class="card-icon" aria-hidden="true">T</span></div>
@@ -228,7 +227,7 @@
                 <div><span>02</span><strong>Small groups</strong><small>Datang bersama circle</small></div>
                 <div><span>03</span><strong>After-game</strong><small>Stay, chat, repeat</small></div>
               </div>
-              <a class="btn btn-dark" href="#booking" data-booking-service="Open play">Book a court <span>→</span></a>
+              <a class="btn btn-dark" href="#booking" data-booking-service="Open play">Find an open play <span>→</span></a>
             </div>
             <figure class="community-photo reveal from-right">
               <img src="assets/sadel-community.webp" alt="Dua pemain padel sedang bermain bersama di court SADEL" width="1536" height="1024" loading="lazy" decoding="async">
@@ -260,7 +259,7 @@
             <p class="section-note">Harga dapat mengikuti jenis sesi dan slot. Gunakan booking untuk meminta rate terbaru dari tim SADEL.</p>
           </div>
           <div class="rates-grid">
-            <article class="rate-card reveal from-left"><span>COURT</span><h3>Rent a court</h3><p>Harga mengikuti tanggal dan durasi.</p><strong>Request current rate</strong><a href="#booking">Book a court →</a></article>
+            <article class="rate-card reveal from-left"><span>COURT</span><h3>Rent a court</h3><p>Harga mengikuti tanggal dan durasi.</p><strong>Request current rate</strong><a href="#booking" data-booking-service="Court rental">Book a court →</a></article>
             <article class="rate-card reveal" data-reveal-delay="1"><span>COACHING</span><h3>Train with a coach</h3><p>Private atau small group.</p><strong>Quote per session</strong><a href="#booking" data-booking-service="Coaching">Ask about coaching →</a></article>
             <article class="rate-card reveal from-right" data-reveal-delay="2"><span>OPEN PLAY</span><h3>Join a social game</h3><p>Cek sesi terbaru dan ketersediaan partner.</p><strong>Check latest session</strong><a href="#booking" data-booking-service="Open play">Find an open play →</a></article>
           </div>
@@ -273,7 +272,8 @@
           <div class="booking-copy reveal from-left">
             <p class="eyebrow light">BOOK YOUR SESSION</p>
             <h2 id="bookingTitle">Rally pertama<br><em>dimulai di sini.</em></h2>
-            <p class="booking-lead">Pilih waktu yang tersedia, beri detail pemain, lalu kirim ringkasannya. Pengiriman akan dibuka ke WhatsApp saat nomor bisnis SADEL diisi di konfigurasi.</p>
+            <p class="booking-lead">Pilih waktu yang diinginkan dan isi detail pemain. Demo ini menyiapkan permintaan, bukan memeriksa ketersediaan atau mengonfirmasi reservasi.</p>
+            <p id="bookingUnavailable">Formulir membutuhkan JavaScript. Jika formulir tidak muncul, muat ulang halaman.</p>
             <div class="booking-info-grid">
               <div><span>HOURS</span><strong>06.00—23.00</strong><small>Open daily</small></div>
               <div><span>SESSION</span><strong>60 / 90 / 120</strong><small>minutes</small></div>
@@ -282,9 +282,9 @@
             </div>
           </div>
 
-          <form class="booking-form reveal from-right" id="bookingForm" novalidate>
+          <form class="booking-form reveal from-right" id="bookingForm" novalidate hidden>
             <p class="prototype-note">Demo portofolio — formulir ini menyiapkan permintaan, bukan reservasi atau konfirmasi lapangan.</p>
-            <div class="form-top"><div><strong>Reserve a court</strong><small>Isi detail untuk dikirim</small></div><span>BOOKING</span></div>
+            <div class="form-top"><div><strong>Booking inquiry</strong><small>Isi detail untuk dikirim</small></div><span>BOOKING</span></div>
 
             <label>Nama<input name="name" type="text" autocomplete="name" maxlength="100" placeholder="Nama lengkap" required></label>
 
@@ -340,7 +340,7 @@
             <p>Pesan sesi, tanya coaching, atau cek open play lewat booking SADEL.</p>
           </div>
           <div class="contact-actions">
-            <a class="btn btn-light" href="#booking">Book a court <span>→</span></a>
+            <a class="btn btn-light" href="#booking" data-booking-service="Court rental">Book a court <span>→</span></a>
             <a class="btn btn-outline-light" href="#booking" id="businessContact">Kontak booking <span>↗</span></a>
           </div>
         </div>

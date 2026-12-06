@@ -94,6 +94,7 @@
       });
     }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
     revealEls.forEach(el => revealObserver.observe(el));
+    root.classList.add('js');
 
     const navObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -144,7 +145,7 @@
     return new Intl.DateTimeFormat('id-ID', { day: '2-digit', month: 'long', year: 'numeric' }).format(date);
   }
 
-  function buildMessage() {
+  function buildPayload() {
     const data = new FormData(bookingForm);
     const name = String(data.get('name') || '').trim();
     const date = String(data.get('date') || '');
@@ -163,8 +164,12 @@
       duration,
       players,
       contact,
-      notes,
-      message: [
+      notes
+    };
+  }
+
+  function formatMessage({ name, date, time, service, duration, players, contact, notes }) {
+    return [
         'Halo SADEL, saya ingin booking sesi padel.',
         `Nama: ${name}`,
         `Tanggal: ${formatDate(date)}`,
@@ -174,8 +179,7 @@
         `Pemain: ${players || '-'}`,
         `Kontak: ${contact || '-'}`,
         `Catatan: ${notes || '-'}`
-      ].join('\n')
-    };
+    ].join('\n');
   }
 
   function validateBooking(payload) {
@@ -202,16 +206,17 @@
 
   bookingForm?.addEventListener('submit', event => {
     event.preventDefault();
-    const payload = buildMessage();
+    const payload = buildPayload();
     const error = validateBooking(payload);
     if (error) {
       feedback.textContent = error;
       return;
     }
 
-    showPreview(payload.message);
+    const message = formatMessage(payload);
+    showPreview(message);
     if (/^\d{8,15}$/.test(businessNumber)) {
-      openWhatsApp(payload.message);
+      openWhatsApp(message);
       feedback.textContent = 'Permintaan disiapkan di WhatsApp. Reservasi belum dikonfirmasi.';
     } else {
       feedback.textContent = 'Demo: permintaan siap disalin. Nomor bisnis belum dikonfigurasi; tidak ada pesan yang dikirim.';
@@ -219,15 +224,16 @@
   });
 
   copyBooking?.addEventListener('click', async () => {
-    const payload = buildMessage();
+    const payload = buildPayload();
     const error = validateBooking(payload);
     if (error) {
       feedback.textContent = error;
       return;
     }
-    showPreview(payload.message);
+    const message = formatMessage(payload);
+    showPreview(message);
     try {
-      await navigator.clipboard.writeText(payload.message);
+      await navigator.clipboard.writeText(message);
       feedback.textContent = 'Detail booking sudah disalin.';
     } catch {
       const message = document.querySelector('#bookingMessage');
@@ -239,7 +245,10 @@
   document.querySelectorAll('[data-booking-service]').forEach(link => {
     link.addEventListener('click', () => {
       const service = link.getAttribute('data-booking-service');
-      if (serviceInput && service) serviceInput.value = service;
+      if (serviceInput && service && serviceInput.value !== service) {
+        serviceInput.value = service;
+        serviceInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
     });
   });
 
@@ -247,6 +256,11 @@
     if (feedback) feedback.textContent = '';
     document.querySelector('#bookingPreview').hidden = true;
   });
+
+  if (bookingForm && typeof window.SadelBookingRules?.validate === 'function') {
+    bookingForm.hidden = false;
+    document.querySelector('#bookingUnavailable')?.setAttribute('hidden', '');
+  }
 
   if (year) year.textContent = String(new Date().getFullYear());
 })();

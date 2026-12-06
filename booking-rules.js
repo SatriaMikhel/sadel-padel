@@ -12,7 +12,10 @@
     if (![60,90,120].includes(payload.duration)) return 'Pilih durasi yang tersedia.';
     if (start + payload.duration > 1380) return 'Durasi melewati jam tutup 23.00.';
     const appointment = new Date(payload.date + 'T' + payload.time + ':00');
-    if (!Number.isFinite(appointment.getTime()) || appointment < now) return 'Pilih waktu yang belum berlalu.';
+    const [year, month, day] = payload.date.split('-').map(Number);
+    if (!Number.isFinite(appointment.getTime()) || appointment.getFullYear() !== year ||
+        appointment.getMonth() + 1 !== month || appointment.getDate() !== day) return 'Pilih tanggal yang valid.';
+    if (appointment < now) return 'Pilih waktu yang belum berlalu.';
     if (!['Court rental','Coaching','Open play','Event'].includes(payload.service) || !['2','3','4','5+'].includes(payload.players)) return 'Pilih sesi dan jumlah pemain.';
     return '';
   }
